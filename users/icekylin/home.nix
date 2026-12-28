@@ -14,10 +14,12 @@
   home = {
     packages = with pkgs; [
       age
+      alacritty
       cowsay
       crow-translate
       deepseek-harness
       helix
+      elyoffice.packages.${pkgs.stdenv.hostPlatform.system}.ely-office
       fastfetch
       fcitx5-mellow-themes
       fooyin
@@ -27,11 +29,12 @@
       nixd
       nixfmt
       oh-my-git
+      ripgrep
       tree
       telegram-desktop
       vscode
       wechat
-      elyoffice.packages.${pkgs.stdenv.hostPlatform.system}.ely-office
+      yazi
     ];
     stateVersion = "26.11";
   };
