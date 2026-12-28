@@ -7,31 +7,42 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     elyoffice = {
       url = "github:ely-open-source/elyoffice";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # windinput = {
+    #   url = "github:huanfeng/WindInput/v0.136.0";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      agenix,
       home-manager,
       ...
     }@inputs:
     {
-      nixosConfigurations.icekylin-nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.legion-nixos = nixpkgs.lib.nixosSystem {
         # system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/desktop/configuration.nix
+          ./hosts/common/default.nix
+          ./hosts/legion-nixos/default.nix
+          agenix.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.icekylin = {
-              imports = [ ./home/default.nix ];
+              imports = [ ./users/icekylin/home.nix ];
             };
             home-manager.extraSpecialArgs = inputs;
           }

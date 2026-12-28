@@ -3,27 +3,27 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
+  config,
   pkgs,
   ...
 }:
 
 {
   imports = [
-    ./hardware-configuration.nix
     ./boot.nix
     ./gpu.nix
-    ../../modules/base.nix
-    ../../modules/desktop.nix
-    ../../modules/filesystem.nix
-    ../../modules/input-method.nix
-    ../../modules/locale.nix
-    ../../modules/polkit.nix
-    ../../modules/users.nix
+    ./hardware-configuration.nix
+    ../../modules/nixos/btrfs.nix
+    ../../modules/nixos/desktop.nix
+    ../../modules/nixos/locale.nix
+    # ../../modules/nixos/polkit.nix
+    ../../modules/nixos/users.nix
   ];
 
-  networking.hostName = "icekylin-nixos"; # Define your hostname.
-
-  programs.google-chrome.enable = true;
+  age = {
+    identityPaths = [ "/etc/agenix/host.key" ];
+    secrets.github-token.file = ../../secrets/github-token.age;
+  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -36,17 +36,21 @@
     git
     gnomeExtensions.kimpanel
     gnomeExtensions.vitals
-    helix
-    nixd
-    nixfmt
     openssl
     pciutils
-    vim
   ];
 
-  environment.variables = {
-    EDITOR = "vim";
+  networking.hostName = "legion-nixos"; # Define your hostname.
+
+  nix.extraOptions = ''
+    !include ${config.age.secrets.github-token.path}
+  '';
+
+  nixpkgs.config = {
+    allowUnfree = true;
   };
+
+  programs.google-chrome.enable = true;
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

@@ -1,24 +1,8 @@
 {
-  pkgs,
-  elyoffice,
   ...
 }:
 
 {
-  home.packages = with pkgs; [
-    cowsay
-    deepseek-harness
-    fastfetch
-    fooyin
-    lolcat
-    marktext
-    oh-my-git
-    tree
-    telegram-desktop
-    vscode
-    elyoffice.packages.${pkgs.stdenv.hostPlatform.system}.ely-office
-  ];
-
   programs.git = {
     enable = true;
     settings.user = {
@@ -46,6 +30,4 @@
       ControlPersist = "no";
     };
   };
-
-  home.stateVersion = "26.11";
 }
