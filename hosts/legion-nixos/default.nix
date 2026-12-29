@@ -50,7 +50,13 @@
     allowUnfree = true;
   };
 
-  programs.google-chrome.enable = true;
+  programs = {
+    google-chrome.enable = true;
+    appimage = {
+      enable = true;
+      binfmt = true;
+    };
+  };
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

@@ -37,6 +37,13 @@
           ./hosts/common/default.nix
           ./hosts/legion-nixos/default.nix
           agenix.nixosModules.default
+          {
+            nixpkgs.overlays = [
+              (final: prev: {
+                genoffice = final.callPackage ./pkgs/genoffice.nix { };
+              })
+            ];
+          }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
