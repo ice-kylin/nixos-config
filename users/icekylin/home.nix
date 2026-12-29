@@ -23,6 +23,7 @@
       fastfetch
       fcitx5-mellow-themes
       fooyin
+      genoffice
       gnome-frog
       lolcat
       marktext
