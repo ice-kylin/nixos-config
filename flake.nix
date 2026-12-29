@@ -36,7 +36,9 @@
         modules = [
           ./hosts/common/default.nix
           ./hosts/legion-nixos/default.nix
+
           agenix.nixosModules.default
+
           {
             nixpkgs.overlays = [
               (final: prev: {
@@ -44,7 +46,9 @@
               })
             ];
           }
+
           home-manager.nixosModules.home-manager
+
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
