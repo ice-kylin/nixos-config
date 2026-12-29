@@ -14,7 +14,6 @@
   home = {
     packages = with pkgs; [
       age
-      alacritty
       btop
       cowsay
       crow-translate

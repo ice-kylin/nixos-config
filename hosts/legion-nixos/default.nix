@@ -32,12 +32,15 @@
   #   wget
   # ];
   environment.systemPackages = with pkgs; [
+    alacritty
     btrfs-progs
+    fuzzel
     git
     gnomeExtensions.kimpanel
     gnomeExtensions.vitals
     openssl
     pciutils
+    xwayland-satellite
   ];
 
   networking.hostName = "legion-nixos"; # Define your hostname.
