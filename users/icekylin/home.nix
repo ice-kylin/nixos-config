@@ -32,6 +32,7 @@
       nixfmt
       oh-my-git
       ripgrep
+      sourcegit
       tree
       telegram-desktop
       vscode
