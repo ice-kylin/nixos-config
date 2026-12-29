@@ -15,6 +15,7 @@
     ./hardware-configuration.nix
     ../../modules/nixos/btrfs.nix
     ../../modules/nixos/desktop.nix
+    ../../modules/nixos/fcitx5.nix
     ../../modules/nixos/locale.nix
     # ../../modules/nixos/polkit.nix
     ../../modules/nixos/users.nix

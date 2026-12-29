@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   # windinput,
   ...
 }:
@@ -19,7 +20,7 @@ in
 {
   i18n.inputMethod = {
     enable = true;
-    type = "fcitx5";
+    type = lib.mkForce "fcitx5";
     fcitx5 = {
       waylandFrontend = true;
       addons = with pkgs; [
