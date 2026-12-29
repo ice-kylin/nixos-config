@@ -1,0 +1,35 @@
+{
+  pkgs,
+  elyoffice,
+  ...
+}:
+
+{
+  home.packages = with pkgs; [
+    age
+    btop
+    cowsay
+    crow-translate
+    deepseek-harness
+    helix
+    elyoffice.packages.${pkgs.stdenv.hostPlatform.system}.ely-office
+    fastfetch
+    fcitx5-mellow-themes
+    fooyin
+    genoffice
+    gitkraken
+    gnome-frog
+    lolcat
+    marktext
+    nixd
+    nixfmt
+    oh-my-git
+    ripgrep
+    sourcegit
+    tree
+    telegram-desktop
+    vscode
+    wechat
+    yazi
+  ];
+}
