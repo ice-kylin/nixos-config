@@ -15,6 +15,7 @@
     packages = with pkgs; [
       age
       alacritty
+      btop
       cowsay
       crow-translate
       deepseek-harness
